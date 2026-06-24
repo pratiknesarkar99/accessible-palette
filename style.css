@@ -1,0 +1,390 @@
+/* Design tokens */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1a1a2e;
+  --text-muted: #555;
+  --border: #dde1e7;
+  --radius: 10px;
+  --font: system-ui, sans-serif;
+
+  /* Swatch placeholders — overwritten by JS */
+  --swatch-0: #f5f5f5;
+  --swatch-1: #e0e0e0;
+  --swatch-2: #bdbdbd;
+  --swatch-3: #9e9e9e;
+  --swatch-4: #757575;
+  --swatch-5: #616161;
+  --swatch-6: #424242;
+  --swatch-7: #212121;
+  --swatch-8: #111111;
+
+  /* Badge colors */
+  --badge-aaa:  #166534;
+  --badge-aaa-bg: #dcfce7;
+  --badge-aa:   #854d0e;
+  --badge-aa-bg: #fef9c3;
+  --badge-fail: #991b1b;
+  --badge-fail-bg: #fee2e2;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── Header ─────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 { font-size: 1.2rem; font-weight: 700; }
+header p  { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+#btn-dark {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+#btn-dark:hover { background: var(--border); }
+
+/* ── Main layout ─────────────────────────────── */
+main {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Input panel ─────────────────────────────── */
+.input-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.input-panel label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+#color-picker {
+  width: 52px;
+  height: 42px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 2px;
+  background: none;
+}
+
+#hex-input {
+  width: 110px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: monospace;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#palette-name {
+  width: 110px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.large-text-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  justify-content: center;
+}
+
+.large-text-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-size: 0.82rem !important;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0 !important;
+}
+
+.toggle-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+#btn-add-palette {
+  padding: 0.55rem 1rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.15s;
+}
+#btn-add-palette:hover { background: var(--border); }
+
+#btn-generate {
+  padding: 0.55rem 1.4rem;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+#btn-generate:hover { opacity: 0.85; }
+
+/* ── Palette grid ────────────────────────────── */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.swatch {
+  aspect-ratio: 3 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.5rem 0.25rem;
+  gap: 0.25rem;
+  transition: background-color 0.35s;
+  cursor: pointer;
+  position: relative;
+}
+
+.swatch:hover .copy-hint {
+  opacity: 1;
+}
+
+.copy-hint {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.5rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+  white-space: nowrap;
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+/* Each swatch uses its own CSS variable for its background */
+.swatch:nth-child(1) { background-color: var(--swatch-0); }
+.swatch:nth-child(2) { background-color: var(--swatch-1); }
+.swatch:nth-child(3) { background-color: var(--swatch-2); }
+.swatch:nth-child(4) { background-color: var(--swatch-3); }
+.swatch:nth-child(5) { background-color: var(--swatch-4); }
+.swatch:nth-child(6) { background-color: var(--swatch-5); }
+.swatch:nth-child(7) { background-color: var(--swatch-6); }
+.swatch:nth-child(8) { background-color: var(--swatch-7); }
+.swatch:nth-child(9) { background-color: var(--swatch-8); }
+
+.swatch-step {
+  font-size: 0.6rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.swatch-hex {
+  font-size: 0.55rem;
+  font-family: monospace;
+  opacity: 0.85;
+}
+
+.badge-row {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.badge {
+  font-size: 0.45rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge.aaa  { background: var(--badge-aaa-bg);  color: var(--badge-aaa); }
+.badge.aa   { background: var(--badge-aa-bg);   color: var(--badge-aa); }
+.badge.fail { background: var(--badge-fail-bg); color: var(--badge-fail); }
+
+/* ── Export panel ────────────────────────────── */
+.export-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.export-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.export-block h2 {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.export-block textarea {
+  width: 100%;
+  height: 160px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.btn-copy {
+  align-self: flex-start;
+  padding: 0.4rem 1rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.15s;
+}
+.btn-copy:hover { background: var(--border); }
+.btn-copy.copied { color: #166534; border-color: #166534; }
+
+/* Extra palette blocks */
+.extra-palette {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.extra-palette-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.extra-palette-header input[type="color"] {
+  width: 40px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 2px;
+  background: none;
+}
+
+.extra-palette-header input[type="text"] {
+  width: 100px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.btn-remove {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+.btn-remove:hover { background: var(--badge-fail-bg); color: var(--badge-fail); }
+
+.extra-palette .palette-grid {
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Extra palettes use inline CSS vars scoped to the element */
+.extra-palette .swatch:nth-child(1) { background-color: var(--ep-swatch-0); }
+.extra-palette .swatch:nth-child(2) { background-color: var(--ep-swatch-1); }
+.extra-palette .swatch:nth-child(3) { background-color: var(--ep-swatch-2); }
+.extra-palette .swatch:nth-child(4) { background-color: var(--ep-swatch-3); }
+.extra-palette .swatch:nth-child(5) { background-color: var(--ep-swatch-4); }
+.extra-palette .swatch:nth-child(6) { background-color: var(--ep-swatch-5); }
+.extra-palette .swatch:nth-child(7) { background-color: var(--ep-swatch-6); }
+.extra-palette .swatch:nth-child(8) { background-color: var(--ep-swatch-7); }
+.extra-palette .swatch:nth-child(9) { background-color: var(--ep-swatch-8); }
+
+@media (max-width: 600px) {
+  .palette-grid { grid-template-columns: repeat(3, 1fr); }
+  .export-panel { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Color Palette Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Accessible Palette Generator</h1>
+      <p>Generate a 9-step color scale with WCAG contrast ratios</p>
+    </div>
+    <button id="btn-dark">Toggle dark mode</button>
+  </header>
+
+  <main>
+
+    <!-- Seed color input -->
+    <section class="input-panel">
+      <div>
+        <label for="color-picker">Pick a color</label>
+        <input type="color" id="color-picker" value="#4f46e5">
+      </div>
+      <div>
+        <label for="hex-input">Hex value</label>
+        <input type="text" id="hex-input" value="#4f46e5" maxlength="7" spellcheck="false">
+      </div>
+      <div>
+        <label for="palette-name">Palette name</label>
+        <input type="text" id="palette-name" value="brand" placeholder="brand" spellcheck="false">
+      </div>
+      <div class="large-text-toggle">
+        <label>
+          <input type="checkbox" id="large-text-mode">
+          Large text thresholds
+        </label>
+        <span class="toggle-hint">AA ≥ 3:1 · AAA ≥ 4.5:1</span>
+      </div>
+      <button id="btn-generate">Generate</button>
+      <button id="btn-add-palette">+ Add color</button>
+    </section>
+
+    <!-- Extra palettes container -->
+    <div id="extra-palettes"></div>
+
+    <!-- Palette swatches -->
+    <section class="palette-grid">
+      <div class="swatch">
+        <span class="swatch-step">50</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">100</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">200</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">300</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">400</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">500</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">600</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">700</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+      <div class="swatch">
+        <span class="swatch-step">800</span>
+        <span class="swatch-hex"></span>
+        <div class="badge-row"></div>
+      </div>
+    </section>
+
+    <!-- Export panel -->
+    <section class="export-panel">
+      <div class="export-block">
+        <h2>CSS Custom Properties</h2>
+        <textarea id="css-output" readonly spellcheck="false"></textarea>
+        <button class="btn-copy" data-target="css-output">Copy</button>
+      </div>
+      <div class="export-block">
+        <h2>Tailwind Config</h2>
+        <textarea id="tw-output" readonly spellcheck="false"></textarea>
+        <button class="btn-copy" data-target="tw-output">Copy</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="color.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
