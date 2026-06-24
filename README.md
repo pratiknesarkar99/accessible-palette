@@ -2,6 +2,8 @@
 
 A browser-based tool that generates a 9-step accessible color palette from a single seed color, with WCAG contrast ratio checking and CSS/Tailwind export.
 
+<img width="1470" height="698" alt="image" src="https://github.com/user-attachments/assets/016d279a-1d46-41cc-86ab-c59d390f489c" />
+
 ## Features
 
 - **Live preview** — palette updates instantly as you drag the color picker or type a hex value
